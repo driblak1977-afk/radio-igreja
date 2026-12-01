@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRIE A RÁDIO DA SUA IGREJA - Por R$ 19,90</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#0a0a0a;color:#fff}
+.hero{background:radial-gradient(circle at 50% 20%,#ffb800,#ff6a00 40%,#c81e00 75%,#0a0a0a);padding:22px 14px 26px;text-align:center}
+.hero small{background:#000;color:#ffe600;padding:7px 14px;border-radius:99px;font-weight:900;font-size:11px;letter-spacing:1px}.hero h1{font-size:42px;line-height:.95;margin:14px 0;text-shadow:0 4px 20px #000}.hero h1 span{color:#ffe600}.hero p{font-size:13px;line-height:1.6}
+.phone{max-width:380px;margin:14px auto;background:#111;border:3px solid #ffe600;border-radius:30px;padding:18px;text-align:center;box-shadow:0 0 35px #ff8a00}
+.phone .cross{font-size:36px}.phone h3{font-size:22px;letter-spacing:1px}.phone small{color:#ffb800;font-size:11px;font-weight:900}
+.eq{display:flex;gap:4px;justify-content:center;height:28px;margin:12px 0}.eq i{width:7px;background:linear-gradient(#ffe600,#ff6a00);border-radius:4px;height:8px}.playing .eq i{animation:eq .5s infinite alternate}.eq i:nth-child(2){animation-delay:.1s}.eq i:nth-child(3){animation-delay:.2s}.eq i:nth-child(4){animation-delay:.05s}.eq i:nth-child(5){animation-delay:.3s}@keyframes eq{from{height:6px}to{height:28px}}
+#now{font-size:15px;font-weight:900}#now2{font-size:12px;color:#ccc;margin-top:3px}
+.controls{display:flex;gap:10px;justify-content:center;margin-top:14px}.controls button{border:0;background:#ffffff1a;color:#fff;width:50px;height:50px;border-radius:50%;font-size:20px}.controls button.main{width:70px;height:70px;background:#ff2e00;font-size:28px;box-shadow:0 0 22px #ff2e00}
+.vol{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:12px}.vol input{flex:1;accent-color:#ffe600}
+.shareBig{width:100%;background:#25D366;color:#000;border:0;padding:14px;border-radius:99px;font-weight:900;font-size:15px;margin-top:12px}
+.share2{width:100%;background:#fff;color:#000;border:0;padding:12px;border-radius:99px;font-weight:900;margin-top:8px;font-size:13px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px;margin:16px auto;padding:0 14px}.feat div{background:#ffffff10;border:1px solid #ffb80055;padding:12px;border-radius:14px;font-size:12px;line-height:1.5}.feat b{color:#ffe600}
+.box{max-width:560px;margin:0 auto;padding:0 14px}.box h3{margin-bottom:10px}.item{display:flex;gap:10px;background:#ffffff0d;padding:12px;border-radius:14px;margin-bottom:8px;cursor:pointer}.item.active{border:1px solid #ffe600;background:#ffe60022}.item b{font-size:13px;display:block}.item span{font-size:11px;color:#ccc}.item small{margin-left:auto;color:#ffe600;font-weight:900}
+.upload{background:#1a1200;border:1px solid #ffe600;padding:14px;border-radius:16px;margin:16px auto;max-width:560px}.upload h3{color:#ffe600}.upload p{font-size:12px;color:#ccc;line-height:1.6;margin:6px 0}.upload input{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0;background:#fff;color:#000}.upload button{width:100%;background:#ffe600;color:#000;border:0;padding:13px;border-radius:99px;font-weight:900;margin-top:6px}
+.pedido{max-width:560px;margin:16px auto;padding:0 14px}.pedido input,.pedido textarea{width:100%;padding:12px;border-radius:12px;border:0;margin:6px 0;background:#fff;color:#000}.pedido button{width:100%;background:#25D366;border:0;padding:13px;border-radius:99px;font-weight:900}
+.priceBox{max-width:560px;margin:16px auto;background:#ffe600;color:#000;padding:18px;border-radius:18px;text-align:center}.priceBox h2{font-size:36px}.priceBox a{display:block;background:#ff2e00;color:#fff;text-decoration:none;font-weight:900;padding:14px;border-radius:99px;margin-top:12px;font-size:17px}
+</style></head><body>
+<div class="hero"><small>✨ PRONTA EM MINUTOS • LIVE EXCLUSIVA</small><h1>CRIE A<br><span>RÁDIO</span><br>DA SUA IGREJA</h1><p>Transmissão • App Próprio • Painel do Criador<br>Louvor e Palavra • Live Exclusiva • Sem mensalidade</p></div>
+
+<div class="phone" id="phone"><div class="cross">✝️</div><h3>RÁDIO GOSPEL</h3><small>EM BUSCA DE DEUS • NO AR</small>
+<div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="now">▶ Aperta o PLAY e ouve agora</div><div id="now2">Gospel • Louvor • Palavra</div>
+<div class="controls"><button onclick="prev()">⏮</button><button class="main" id="playBtn" onclick="toggle()">▶</button><button onclick="next()">⏭</button><button onclick="pedidoRapido()">🙏</button></div>
+<div class="vol">🔊 <input type="range" id="vol" value="90"> <span id="volV">90%</span></div>
+<button onclick="testarSom()" style="width:100%;background:#fff;color:#000;border:0;padding:11px;border-radius:99px;font-weight:900;margin-top:8px;font-size:12px">🔔 TESTAR SOM DO CELULAR - APERTA AQUI</button>
+<p id="erroSom" style="font-size:12px;color:#ffe600;margin-top:6px"></p>
+<a href="https://wa.me/?text=%F0%9F%93%BB%20R%C3%81DIO%20DA%20NOSSA%20IGREJA%20-%20EM%20BUSCA%20DE%20DEUS%0ALouvor%2024h%20pra%20tu%20ouvir%20e%20adorar%20%F0%9F%99%8F%0AClica%20e%20ouve%20agora%3A%20https%3A%2F%2Fdriblak1977-afk.github.io%2Fradio-igreja%2F" target="_blank" style="display:block;background:#25D366;color:#000;text-decoration:none;padding:14px;border-radius:99px;font-weight:900;font-size:15px;margin-top:12px;text-align:center">📤 COMPARTILHAR RÁDIO NO WHATSAPP</a>
+<button class="share2" onclick="copiarLink()">📋 COPIAR LINK DA RÁDIO</button>
+<p style="font-size:11px;color:#ffe600;margin-top:6px">⚠️ Se nenhum botão funcionar aí, é porque tu tá abrindo dentro do preview do Meta AI. Baixa o arquivo e abre no Chrome que funciona tudo!</p>
+<p style="font-size:11px;color:#aaa;margin-top:8px" id="linkTxt">Link: </p>
+<div id="aviso404" style="background:#ff2e00;padding:10px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:8px">⚠️ <b>SE DEU 404 / 403 AO ABRIR O LINK:</b> É porque tu ainda <b>NÃO SUBIU</b> esse arquivo no GitHub! O link só funciona depois que subir. Vê o passo a passo no final da página 👇</div>
+</div>
+
+<div class="feat">
+<div><b>📻 TRANSMISSÃO</b><br>24h no ar, direto do celular</div>
+<div><b>📱 APP PRÓPRIO</b><br>Com nome e logo da tua igreja</div>
+<div><b>🎛️ PAINEL DO CRIADOR</b><br>Tu controla tudo</div>
+<div><b>🎵 APP MÚSICA</b><br>Tu sobe tuas músicas</div>
+<div><b>🙏 LOUVOR E PALAVRA</b><br>Louvor, pregação, oração</div>
+<div><b>🎙️ LIVE EXCLUSIVA</b><br>Culto ao vivo pra quem tá em casa</div>
+</div>
+
+<div class="upload"><h3>⬆️ UPLOAD DE MÚSICAS - TU QUE MANDA NA RÁDIO</h3>
+<p>Quando alguém pedir uma música, tu sobe o MP3 aqui e ela já fica na rádio e toca com som sempre. <b style="color:#fff">YouTube bloqueia, MP3 próprio nunca bloqueia.</b></p>
+<b style="font-size:13px">📱 SUBIR MP3 DO CELULAR</b>
+<input type="file" id="mp3File" accept="audio/*" multiple onchange="addMp3File()">
+<button onclick="addMp3File()">➕ ADICIONAR MP3 E TOCAR NA HORA</button>
+<p style="font-size:11px;color:#ffe600">👆 Escolhe o MP3 que ele já toca sozinho, não precisa apertar mais nada!</p>
+<b style="font-size:13px;display:block;margin-top:12px">🔗 OU COLAR LINK MP3 DO DRIVE</b>
+<input id="mp3Link" placeholder="Cole o link do MP3 do Drive aqui...">
+<input id="mp3Nome" placeholder="Nome da música - ex: Ousado Amor">
+<button onclick="addMp3Link()" style="background:#0ea5e9;color:#fff">➕ ADICIONAR LINK MP3</button>
+<div id="biblioList" style="margin-top:12px"></div>
+</div>
+
+<div class="box"><h3>🎵 TOCANDO AGORA - APERTA PRA TOCAR</h3><div id="list"></div></div>
+
+<div class="pedido"><h3>🙏 PEDIR UM LOUVOR</h3><input id="nome" placeholder="Seu nome"><input id="musica" placeholder="Qual louvor? - ex: A Vitória Chegou"><textarea id="msg" placeholder="Pra quem é?"></textarea><button onclick="enviarPedido()">ENVIAR PEDIDO - EU VOU TER ESSA MÚSICA 💬</button></div>
+
+<div style="max-width:560px;margin:16px auto;background:#fff;color:#000;padding:14px;border-radius:16px"><h3>📤 PRA O LINK NÃO DAR 404 - FAZ ASSIM (2 MIN):</h3><p style="font-size:13px;line-height:1.7">1. Baixa esse arquivo <b>radio-igual-anuncio.html</b><br>2. Vai no teu GitHub <b>driblak1977-afk</b> > cria o repositório <b>radio-igreja</b><br>3. Aperta <b>Add file > Upload files</b> e sobe esse arquivo RENOMEADO pra <b>index.html</b><br>4. Vai em <b>Settings > Pages > Branch: main > Save</b><br>5. Espera 1 min e abre: <b>https://driblak1977-afk.github.io/radio-igreja/</b><br><br><b>Se der 404:</b> é que ainda não subiu ou o nome do arquivo tá diferente. O nome do repositório tem que ser <b>igualzinho</b>: <b>radio-igreja</b> e o arquivo tem que ser <b>index.html</b> tudo minúsculo.<br><br><b>Se der 403 no Drive:</b> é porque o link do Drive tá privado. No Drive, clica no MP3 > Compartilhar > <b>Qualquer pessoa com link pode ver</b> > Copia o link e cola aqui.</p></div><div class="priceBox"><small>🔥 OFERTA - PAGAMENTO ÚNICO</small><h2>POR R$ 19,90</h2><p><b>SEM MENSALIDADE • SEM CONTRATO</b><br>Sua rádio pronta com seu nome</p><a href="https://wa.me/5519998932588?text=Quero%20a%20R%C3%81DIO%20DA%20MINHA%20IGREJA%20por%20R%24%2019%2C90%20igual%20o%20an%C3%BAncio!" target="_blank">QUERO MINHA RÁDIO POR R$ 19,90 ↗</a><p style="font-size:11px;margin-top:8px">Feito por Adriano • TikTok @embuscadedeus6</p></div>
+
+<audio id="audio" controls style="width:100%;margin-top:12px" preload="none"></audio><p style="font-size:11px;color:#aaa">Se o PLAY de cima não funcionar, usa esse player aqui embaixo que é do próprio celular 👆</p>
+<script>
+const songs=[
+{n:"Manhã de Louvor - A Vitória Chegou",a:"Gospel • Louvor",u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
+{n:"Ousado Amor - Worship",a:"Worship • Adoração",u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"},
+{n:"Palavra do Dia - Salmos 23",a:"Devocional",u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"},
+{n:"Culto ao Vivo - Noite de Oração",a:"Ao Vivo",u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"},
+{n:"Louvor da Noite - Gratidão",a:"Gospel • Noite",u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"},
+];
+let idx=0,playing=false; const audio=document.getElementById('audio');
+const LINK = (location.href.startsWith('http') && !location.href.includes('meta.ai')) ? location.href : 'https://driblak1977-afk.github.io/radio-igreja/';
+const AINDA_NAO_SUBIU = !location.href.startsWith('http') || location.href.includes('meta.ai');
+function compartilhar(){const txt='RÁDIO DA NOSSA IGREJA - Louvor 24h - Clica e ouve agora: '+LINK;window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');}
+function copiarLink(){const txt='RÁDIO DA NOSSA IGREJA - EM BUSCA DE DEUS - Clica e ouve agora: '+LINK;try{navigator.clipboard.writeText(txt);}catch(e){}prompt('Copia esse link e cola no grupo da igreja:',LINK);}
+function render(){document.getElementById('list').innerHTML=songs.map((s,i)=>`<div class="item ${i===idx?'active':''}" onclick="play(${i})"><div><b>${s.n}</b><span>${s.a}</span></div><small>▶</small></div>`).join('')}
+function play(i){idx=i;document.getElementById('now').textContent='▶ '+songs[i].n;document.getElementById('now2').textContent=songs[i].a;audio.src=songs[i].u;audio.volume=document.getElementById('vol').value/100;audio.play().then(()=>{playing=true;upd()}).catch(()=>alert('Aperta o PLAY de novo!'));render();}
+function toggle(){if(!audio.src){play(0);return} if(playing){audio.pause();playing=false}else{audio.play();playing=true} upd();}
+function upd(){document.getElementById('playBtn').textContent=playing?'⏸':'▶';document.getElementById('phone').classList.toggle('playing',playing)}
+function next(){play((idx+1)%songs.length)} function prev(){play((idx-1+songs.length)%songs.length)}
+function pedidoRapido(){document.getElementById('musica').focus();window.scrollTo({top:document.getElementById('musica').offsetTop-80,behavior:'smooth'})}
+function getBiblio(){try{return JSON.parse(localStorage.getItem('radio_biblio')||'[]')}catch(e){return[]}}
+function saveBiblio(l){try{localStorage.setItem('radio_biblio',JSON.stringify(l))}catch(e){}}
+function renderBiblio(){const l=getBiblio();document.getElementById('biblioList').innerHTML=l.length?'<b style="font-size:13px;color:#ffe600">✅ Tu já tem '+l.length+' músicas salvas:</b>'+l.map((b,i)=>`<div style="display:flex;gap:8px;align-items:center;background:#ffffff10;padding:10px;border-radius:10px;margin-top:6px"><span style="flex:1;font-size:13px">🎵 ${b.n}</span><button onclick="tocarBiblio(${i})" style="background:#25D366;border:0;padding:8px 12px;border-radius:99px;font-weight:900">▶ TOCAR</button><button onclick="delBiblio(${i})" style="background:#ff2e00;color:#fff;border:0;padding:8px 10px;border-radius:99px">✕</button></div>`).join(''):'<p style="font-size:12px;color:#ccc">Ainda vazia. Sobe teus primeiros MP3 aí em cima!</p>';}
+function testarSom(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator();const g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.value=0.3;o.start();setTimeout(()=>o.stop(),600);document.getElementById('erroSom').textContent='🔔 Ouviu o BIP? Então o som do celular tá funcionando! Agora aperta o PLAY da música.';}catch(e){document.getElementById('erroSom').textContent='Erro no som: '+e.message;}}
+function addMp3File(){const f=document.getElementById('mp3File').files;if(!f.length){alert('Escolhe pelo menos 1 MP3 primeiro!');return;}const file=f[0];const url=URL.createObjectURL(file);const nome=file.name.replace(/\.mp3$/i,'').replace(/\.m4a$/i,'').replace(/\.wav$/i,'');songs.unshift({n:nome,a:'Seu MP3 • Tocando agora!',u:url});render();play(0);document.getElementById('erroSom').textContent='✅ MP3 carregado: '+nome+' - Se não ouvir, aumenta o volume do celular!';}
+function addMp3Link(){const link=document.getElementById('mp3Link').value.trim();const nome=document.getElementById('mp3Nome').value.trim()||'Música do Drive';if(!link){alert('Cola o link do MP3!');return;}let u=link;if(u.includes('drive.google.com')){let m=u.match(/\\/d\\/([^\\/]+)/);if(m) u='https://drive.google.com/uc?export=download&id='+m[1];}const l=getBiblio();l.push({n:nome,u:u});saveBiblio(l);songs.push({n:nome,a:'Minha Biblioteca • Drive',u:u});document.getElementById('linkTxt').textContent='Link: '+LINK;
+if(!AINDA_NAO_SUBIU){const a=document.getElementById('aviso404');if(a) a.style.display='none';}
+render();renderBiblio();document.getElementById('mp3Link').value='';document.getElementById('mp3Nome').value='';alert('Link salvo! Aperta TOCAR.');}
+function tocarBiblio(i){const b=getBiblio()[i];if(!b) return;let j=songs.findIndex(s=>s.u===b.u);if(j<0){songs.push({n:b.n,a:'Minha Biblioteca',u:b.u});j=songs.length-1;}play(j);}
+function delBiblio(i){const l=getBiblio();l.splice(i,1);saveBiblio(l);renderBiblio();}
+function enviarPedido(){const n=document.getElementById('nome').value||'Irmão(ã)';const m=document.getElementById('musica').value||'um louvor';const msg=document.getElementById('msg').value||'';window.open('https://wa.me/5519998932588?text='+encodeURIComponent(`🙏 PEDIDO DE LOUVOR - RÁDIO DA IGREJA\nNome: ${n}\nLouvor: ${m}\nRecado: ${msg}`),'_blank')}
+audio.addEventListener('error',()=>{document.getElementById('erroSom').textContent='❌ Esse MP3 não abriu. Motivo mais comum: link do Drive privado (tem que deixar Qualquer pessoa com link) ou MP3 corrompido. Tenta subir o MP3 direto do celular.';});
+audio.addEventListener('ended',()=>next());
+document.getElementById('vol').addEventListener('input',e=>{document.getElementById('volV').textContent=e.target.value+'%';audio.volume=e.target.value/100});
+document.getElementById('linkTxt').textContent='Link: '+LINK;
+if(!AINDA_NAO_SUBIU){const a=document.getElementById('aviso404');if(a) a.style.display='none';}
+render();renderBiblio();
+</script></body></html>
