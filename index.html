@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RÁDIO EM BUSCA DE DEUS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}body{background:#050208;color:#fff;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,#ff6a0044,transparent 60%),radial-gradient(circle at 90% 90%,#7c00ff33,transparent 50%);pointer-events:none;z-index:0}
+.hero{position:relative;z-index:1;background:linear-gradient(180deg,#ff8a00,#ff2e00 55%,#1a0000);padding:26px 14px 30px;text-align:center;border-radius:0 0 32px 32px;box-shadow:0 20px 60px #ff2e0066}
+.hero small{background:#000;color:#ffe600;padding:8px 16px;border-radius:99px;font-weight:900;font-size:11px;letter-spacing:2px;box-shadow:0 0 20px #ffe60088}
+.hero h1{font-size:52px;line-height:.9;margin:16px 0;text-shadow:0 6px 0 #000,0 0 30px #ffe60088;letter-spacing:-1px}.hero h1 span{color:#ffe600;text-shadow:0 6px 0 #000,0 0 40px #ffe600}
+.hero p{font-size:13px;line-height:1.6;color:#fff}
+.badge{display:inline-block;background:#fff;color:#000;padding:6px 12px;border-radius:99px;font-weight:900;font-size:11px;margin-top:10px}
+.phone{position:relative;z-index:1;max-width:390px;margin:-14px auto 16px;background:linear-gradient(180deg,#1a1a1a,#0a0a0a);border:2px solid #ffe600;border-radius:32px;padding:22px 18px;text-align:center;box-shadow:0 0 0 4px #000,0 0 50px #ff8a00,0 20px 40px #000}
+.cross{font-size:42px;filter:drop-shadow(0 0 12px #ffe600)}
+.phone h3{font-size:26px;letter-spacing:3px;margin-top:4px}.phone small{color:#ffb800;font-size:11px;font-weight:900;letter-spacing:1px}
+.eq{display:flex;gap:5px;justify-content:center;height:32px;margin:14px 0;align-items:end}
+.eq i{width:8px;background:linear-gradient(#ffe600,#ff2e00);border-radius:99px;height:8px;box-shadow:0 0 10px #ff8a00}
+.playing .eq i{animation:eq .5s infinite alternate}.eq i:nth-child(2){animation-delay:.1s}.eq i:nth-child(3){animation-delay:.2s}.eq i:nth-child(4){animation-delay:.05s}.eq i:nth-child(5){animation-delay:.3s}.eq i:nth-child(6){animation-delay:.15s}.eq i:nth-child(7){animation-delay:.25s}
+@keyframes eq{from{height:6px}to{height:32px}}
+#now{font-size:16px;font-weight:900;line-height:1.3}#now2{font-size:12px;color:#ccc;margin-top:4px}
+.controls{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:16px}
+.controls button{border:0;background:#ffffff1a;color:#fff;width:54px;height:54px;border-radius:50%;font-size:20px;box-shadow:inset 0 0 0 1px #ffffff33}
+.controls button.main{width:78px;height:78px;background:linear-gradient(#ff2e00,#ff6a00);font-size:30px;box-shadow:0 0 0 4px #000,0 0 30px #ff2e00}
+.controls button:active{transform:scale(.92)}
+.vol{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:12px}.vol input{flex:1;accent-color:#ffe600}
+.box{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 14px}.box h3{font-size:16px;margin-bottom:10px}
+.item{display:flex;gap:10px;background:linear-gradient(90deg,#ffffff14,#ffffff08);border:1px solid #ffffff22;padding:14px;border-radius:16px;margin-bottom:8px;cursor:pointer}
+.item:active{border-color:#ffe600;background:#ffe60022}
+.item b{font-size:14px;display:block}.item span{font-size:11px;color:#ccc}.item button{margin-left:auto;background:#ff2e00;color:#fff;border:0;padding:6px 10px;border-radius:99px}
+.painel{position:relative;z-index:1;background:linear-gradient(180deg,#2a1500,#150a00);border:2px solid #ffe600;padding:16px;border-radius:20px;margin:16px auto;max-width:560px;box-shadow:0 10px 30px #000}
+.painel h3{color:#ffe600}.painel p{font-size:12px;color:#ccc;line-height:1.6;margin:6px 0}
+.painel input{width:100%;padding:13px;border-radius:12px;border:0;margin:6px 0;background:#fff;color:#000}
+.btn{width:100%;border:0;padding:15px;border-radius:99px;font-weight:900;font-size:15px;margin-top:8px;box-shadow:0 8px 20px #00000055}.btn:active{transform:scale(.97)}
+.btn-yellow{background:linear-gradient(#ffe600,#ffb800);color:#000}.btn-green{background:linear-gradient(#25D366,#128C4B);color:#fff}.btn-white{background:#fff;color:#000}.btn-blue{background:linear-gradient(#0ea5e9,#0369a1);color:#fff}
+.pedido{position:relative;z-index:1;max-width:560px;margin:16px auto;padding:0 14px}.pedido input,.pedido textarea{width:100%;padding:13px;border-radius:12px;border:0;margin:6px 0;background:#fff;color:#000}.pedido button{width:100%;background:#25D366;border:0;padding:14px;border-radius:99px;font-weight:900}
+.priceBox{position:relative;z-index:1;max-width:560px;margin:16px auto;background:linear-gradient(180deg,#ffe600,#ffb800);color:#000;padding:20px;border-radius:22px;text-align:center;box-shadow:0 0 40px #ffe60066}.priceBox h2{font-size:42px}.priceBox a{display:block;background:linear-gradient(#ff2e00,#ff6a00);color:#fff;text-decoration:none;font-weight:900;padding:15px;border-radius:99px;margin-top:12px;font-size:17px;box-shadow:0 10px 20px #ff2e0055}
+.vivoBox{max-width:560px;margin:16px auto;background:linear-gradient(180deg,#2a0000,#150000);border:2px solid #ff2e00;padding:16px;border-radius:20px;box-shadow:0 0 30px #ff2e0033}
+</style></head><body>
+<div class="hero"><small>✨ PRONTA EM MINUTOS • LIVE EXCLUSIVA</small><h1>CRIE A<br><span>RÁDIO</span><br>DA SUA IGREJA</h1><p>Transmissão 24h • App Próprio • Louvor e Palavra<br>Sem mensalidade • Sem contrato</p><div class="badge">🔴 NO AR AGORA • EM BUSCA DE DEUS</div></div>
+<div class="phone" id="phone"><div class="cross">✝️</div><h3>RÁDIO GOSPEL</h3><small>EM BUSCA DE DEUS • NO AR</small><div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="now">Aperta o PLAY e ouve agora</div><div id="now2">Gospel - Louvor - Palavra</div>
+<div class="controls"><button type="button" onclick="prev()">⏮</button><button type="button" class="main" id="playBtn" onclick="toggle()">▶</button><button type="button" onclick="next()">⏭</button></div>
+<div class="vol">🔊 <input type="range" id="vol" value="90"> <span id="volV">90%</span></div>
+<button type="button" onclick="testarSom()" style="width:100%;background:#fff;color:#000;border:0;padding:11px;border-radius:99px;font-weight:900;margin-top:8px">🔔 TESTAR SOM DO CELULAR</button>
+<p id="erroSom" style="font-size:12px;color:#ffe600;margin-top:6px"></p>
+<button type="button" class="btn btn-green" onclick="compartilhar()">📤 COMPARTILHAR RÁDIO NO WHATSAPP</button>
+<button type="button" class="btn btn-white" onclick="copiarLink()">📋 COPIAR LINK DA RÁDIO</button>
+<p style="font-size:12px;color:#25D366;margin-top:8px">✅ Rádio no ar! Quem abrir o link ouve as mesmas músicas.</p>
+</div>
+
+
+<div class="vivoBox">
+<h3 style="color:#ff2e00">🎙️ AO VIVO - RADIALISTA FALA SEM CORTAR A MÚSICA</h3>
+<p style="font-size:12px;color:#ccc;line-height:1.6">Quando tu aperta FALAR, a música abaixa sozinha pra 10% e tua voz entra por cima. Quando tu aperta PARAR, a música volta sozinha pro volume normal. Sem interrupção!</p>
+<p id="vivoStatus" style="font-size:13px;color:#ffe600;text-align:center;margin:6px 0">⚫ Fora do ar - Só música tocando</p>
+<button type="button" id="btnVivo" onclick="toggleVivo()" style="width:100%;background:#ff2e00;color:#fff;border:0;padding:16px;border-radius:99px;font-weight:900;font-size:16px">🎙️ ENTRAR AO VIVO - FALAR</button>
+<div style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px">🎵 Música de fundo quando falar: <input type="range" id="fundoVol" value="10" min="0" max="40" style="flex:1"> <span id="fundoVolV">10%</span></div>
+<p style="font-size:11px;color:#aaa;margin-top:6px">Dica: usa fone de ouvido pra não dar microfonia. Se der eco, abaixa o volume do celular um pouco.</p>
+</div>
+<div class="box"><h3>🎵 TOCANDO AGORA - APERTA PRA TOCAR</h3><div id="list"></div></div>
+
+<div class="painel"><h3>🎛️ PAINEL DA IGREJA - COLOCAR MÚSICA SEM GITHUB</h3>
+<p><b style="color:#fff">Como colocar um louvor pra todo mundo ouvir:</b><br>1. Sobe o MP3 no Drive<br>2. Clica em Compartilhar - <b style="color:#fff">Qualquer pessoa com link pode ver</b><br>3. Cola o link aqui embaixo e aperta SALVAR<br>Pronto! Já aparece na rádio pra todo mundo.</p>
+<input id="mp3Nome" placeholder="Nome da música - ex: Ousado Amor">
+<input id="mp3Link" placeholder="Cole o link do Drive aqui...">
+<button type="button" class="btn btn-yellow" onclick="addLink()">➕ SALVAR MÚSICA NA RÁDIO</button>
+<p id="saveMsg" style="color:#ffe600;text-align:center"></p>
+<p style="color:#fff"><b>OU subir MP3 direto do celular pra ouvir na hora:</b></p>
+<input type="file" id="mp3File" accept="audio/*" style="width:100%;padding:12px;background:#fff;color:#000;border-radius:10px">
+<button type="button" class="btn btn-blue" onclick="tocarMp3Local()">▶ TOCAR MEU MP3 NA HORA</button>
+<p style="font-size:11px;color:#aaa">O MP3 do celular só toca no teu celular na hora. Pra todo mundo ouvir, usa o link do Drive aqui em cima.</p>
+</div>
+
+<div class="pedido"><h3>🙏 PEDIR UM LOUVOR</h3><input id="nome" placeholder="Seu nome"><input id="musica" placeholder="Qual louvor?"><textarea id="msg" placeholder="Pra quem é?"></textarea><button type="button" onclick="enviarPedido()">ENVIAR PEDIDO 💬</button></div>
+<div class="priceBox"><small>OFERTA - PAGAMENTO ÚNICO</small><h2>POR R$ 19,90</h2><p><b>SEM MENSALIDADE</b><br>Sua rádio pronta com seu nome</p><a href="https://wa.me/5519998932588?text=Quero%20a%20RADIO%20DA%20MINHA%20IGREJA%20por%20R%24%2019%2C90" target="_blank">QUERO MINHA RÁDIO POR R$ 19,90</a><p style="font-size:11px;margin-top:8px">Feito por Adriano - TikTok @embuscadedeus6</p></div>
+<audio id="audio" controls style="width:100%;margin-top:12px;display:block"></audio>
+<script>
+var defaultSongs = [
+  {n:"Manhã de Louvor - A Vitória Chegou", a:"Gospel", u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"},
+  {n:"Ousado Amor - Worship", a:"Worship", u:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"}
+];
+var songs = [];
+var idx = 0;
+var playing = false;
+var audio = document.getElementById('audio');
+function getParam(){
+  try{
+    var s = window.location.search;
+    if(s.indexOf('m=') === -1) return null;
+    var v = s.split('m=')[1].split('&')[0];
+    var txt = decodeURIComponent(v);
+    var arr = JSON.parse(atob(txt));
+    if(arr && arr.length) return arr;
+  }catch(e){ return null; }
+  return null;
+}
+function getSaved(){
+  try{ var t = localStorage.getItem('radio_musicas'); if(t) return JSON.parse(t); }catch(e){}
+  return null;
+}
+function loadSongs(){
+  var fromLink = getParam();
+  var fromSave = getSaved();
+  if(fromLink) songs = fromLink;
+  else if(fromSave) songs = fromSave;
+  else songs = defaultSongs.slice();
+}
+function saveSongs(){
+  try{ localStorage.setItem('radio_musicas', JSON.stringify(songs)); }catch(e){}
+}
+function makeShareLink(){
+  var base = window.location.href.split('?')[0];
+  var code = btoa(JSON.stringify(songs));
+  return base + '?m=' + encodeURIComponent(code);
+}
+function render(){
+  var el = document.getElementById('list');
+  var html = '';
+  for(var i=0;i<songs.length;i++){
+    html += '<div class="item" onclick="play(' + i + ')"><div><b>' + songs[i].n + '</b><span>' + songs[i].a + '</span></div><button type="button" onclick="event.stopPropagation();delSong(' + i + ')">✕</button></div>';
+  }
+  el.innerHTML = html;
+}
+function play(i){
+  idx = i;
+  document.getElementById('now').textContent = 'Tocando: ' + songs[i].n;
+  document.getElementById('now2').textContent = songs[i].a;
+  audio.src = songs[i].u;
+  audio.volume = 0.9;
+  audio.play();
+  playing = true;
+  document.getElementById('playBtn').textContent = '⏸'; document.getElementById('phone').classList.add('playing');
+}
+function toggle(){
+  if(!audio.src){ play(0); return; }
+  if(playing){ audio.pause(); playing=false; document.getElementById('playBtn').textContent='▶'; }
+  else{ audio.play(); playing=true; document.getElementById('playBtn').textContent='⏸'; document.getElementById('phone').classList.add('playing'); }
+}
+function next(){ play((idx+1)%songs.length); }
+function prev(){ play((idx-1+songs.length)%songs.length); }
+function delSong(i){
+  songs.splice(i,1);
+  if(!songs.length) songs = defaultSongs.slice();
+  saveSongs(); render();
+  document.getElementById('saveMsg').textContent = 'Música removida! Aperta COMPARTILHAR pra mandar o link atualizado.';
+}
+function driveToDirect(link){
+  var u = link.trim();
+  var id = '';
+  var p1 = u.indexOf('/d/');
+  if(p1 !== -1){ var rest = u.substring(p1+3); id = rest.split('/')[0].split('?')[0]; }
+  else if(u.indexOf('id=') !== -1){ id = u.split('id=')[1].split('&')[0]; }
+  if(id) return 'https://drive.google.com/uc?export=download&id=' + id;
+  return u;
+}
+function addLink(){
+  var nome = document.getElementById('mp3Nome').value.trim();
+  var link = document.getElementById('mp3Link').value.trim();
+  if(!link){ document.getElementById('saveMsg').textContent = 'Cola o link do Drive primeiro!'; return; }
+  if(!nome) nome = 'Louvor da Igreja';
+  var u = driveToDirect(link);
+  songs.push({n:nome, a:'Drive - Louvor da Igreja', u:u});
+  saveSongs(); render();
+  document.getElementById('mp3Nome').value = '';
+  document.getElementById('mp3Link').value = '';
+  document.getElementById('saveMsg').textContent = '✅ SALVO! ' + nome + ' já tá na rádio. Aperta COMPARTILHAR pra mandar o link novo pra todo mundo ouvir!';
+  play(songs.length-1);
+}
+function tocarMp3Local(){
+  var input = document.getElementById('mp3File');
+  var f = input.files[0];
+  if(!f){ document.getElementById('saveMsg').textContent = 'Escolhe o MP3 no campo primeiro!'; input.click(); return; }
+  var url = URL.createObjectURL(f);
+  document.getElementById('now').textContent = 'Tocando: ' + f.name;
+  document.getElementById('now2').textContent = 'Seu MP3 - Só no teu celular';
+  audio.src = url; audio.volume = 0.9; audio.play();
+  playing = true; document.getElementById('playBtn').textContent = '⏸'; document.getElementById('phone').classList.add('playing');
+}
+function compartilhar(){
+  var link = makeShareLink();
+  var txt = 'RADIO EM BUSCA DE DEUS - Louvor 24h - Ouve agora: ' + link;
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+}
+function copiarLink(){
+  var link = makeShareLink();
+  try{ navigator.clipboard.writeText(link); }catch(e){}
+  prompt('Copia esse link - ele já vem com as músicas dentro:', link);
+}
+function testarSom(){
+  try{
+    var ctx = new (window.AudioContext||window.webkitAudioContext)();
+    var o = ctx.createOscillator(); var g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = 880; g.gain.value = 0.3;
+    o.start(); setTimeout(function(){ o.stop(); }, 600);
+    document.getElementById('erroSom').textContent = 'Ouviu o BIP? O som do celular tá funcionando!';
+  }catch(e){ document.getElementById('erroSom').textContent = 'Erro no som: ' + e.message; }
+}
+function enviarPedido(){
+  var n = document.getElementById('nome').value || 'Irmão';
+  var m = document.getElementById('musica').value || 'um louvor';
+  var msg = document.getElementById('msg').value || '';
+  window.open('https://wa.me/5519998932588?text=' + encodeURIComponent('PEDIDO DE LOUVOR - Nome: ' + n + ' Louvor: ' + m + ' Recado: ' + msg), '_blank');
+}
+document.getElementById('mp3File').addEventListener('change', function(){ tocarMp3Local(); });
+document.getElementById('vol').addEventListener('input', function(e){ document.getElementById('volV').textContent = e.target.value + '%'; audio.volume = e.target.value/100; });
+audio.addEventListener('ended', function(){ next(); });
+audio.addEventListener('error', function(){ document.getElementById('erroSom').textContent = 'Esse link não abriu. Confere se no Drive tá: Qualquer pessoa com link pode ver.'; });
+
+var vivoOn = false;
+var micStream = null;
+var micAudio = null;
+var volAntes = 0.9;
+function toggleVivo(){
+  if(!vivoOn){ entrarVivo(); } else { sairVivo(); }
+}
+function entrarVivo(){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    document.getElementById('vivoStatus').textContent = 'Esse celular não liberou o microfone. Usa o Chrome.';
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    micStream = stream;
+    vivoOn = true;
+    volAntes = audio.volume;
+    var fundo = document.getElementById('fundoVol').value / 100;
+    audio.volume = fundo;
+    document.getElementById('volV').textContent = Math.round(fundo*100) + '% - Fundo';
+    document.getElementById('vivoStatus').textContent = '🔴 NO AR - Tu tá falando! A música tá baixada no fundo.';
+    document.getElementById('vivoStatus').style.color = '#ff2e00';
+    var b = document.getElementById('btnVivo');
+    b.textContent = '⏹️ SAIR DO AR - VOLTAR MÚSICA';
+    b.style.background = '#fff';
+    b.style.color = '#000';
+    document.getElementById('erroSom').textContent = 'Tu tá ao vivo! Fala normal que tua voz sai por cima da música.';
+    try{
+      micAudio = new Audio();
+      micAudio.srcObject = stream;
+      micAudio.volume = 1;
+      micAudio.play();
+    }catch(e){}
+  }).catch(function(){
+    document.getElementById('vivoStatus').textContent = 'Precisa permitir o microfone! Aperta Permitir quando o celular perguntar.';
+  });
+}
+function sairVivo(){
+  vivoOn = false;
+  if(micStream){ micStream.getTracks().forEach(function(tr){ tr.stop(); }); micStream = null; }
+  if(micAudio){ try{ micAudio.pause(); micAudio.srcObject = null; }catch(e){} micAudio = null; }
+  audio.volume = 0.9;
+  document.getElementById('volV').textContent = '90%';
+  document.getElementById('vivoStatus').textContent = '⚫ Fora do ar - Só música tocando';
+  document.getElementById('vivoStatus').style.color = '#ffe600';
+  var b = document.getElementById('btnVivo');
+  b.textContent = '🎙️ ENTRAR AO VIVO - FALAR';
+  b.style.background = '#ff2e00';
+  b.style.color = '#fff';
+  document.getElementById('erroSom').textContent = 'Saiu do ar! Música voltou pro volume normal.';
+}
+document.getElementById('fundoVol').addEventListener('input', function(e){
+  document.getElementById('fundoVolV').textContent = e.target.value + '%';
+  if(vivoOn){ audio.volume = e.target.value/100; }
+});
+
+loadSongs();
+render();
+</script></body></html>
